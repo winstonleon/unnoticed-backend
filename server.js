@@ -8,7 +8,12 @@ const WordPair = require("./models/WordPair"); // Asegúrate de tener este archi
 const app = express();
 app.use(cors());
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: "*" } });
+const io = new Server(server, {
+  cors: {
+    origin: "https://unnoticed-frontend.vercel.app", // Reemplaza con tu URL real de Vercel
+    methods: ["GET", "POST"],
+  },
+});
 
 // --- 1. CONEXIÓN A MONGODB (Indispensable) ---
 mongoose
