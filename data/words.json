@@ -1,0 +1,26 @@
+{
+  "Cine": [
+    {"p1": "Batman", "p2": "Iron Man"},
+    {"p1": "Star Wars", "p2": "Star Trek"}
+  ],
+  "Comida": [
+    {"p1": "Hamburguesa", "p2": "Pizza"},
+    {"p1": "Sushi", "p2": "Ceviche"}
+  ],
+  "Deportes": [
+    {"p1": "Futbol", "p2": "Basquetbol"},
+    {"p1": "Natación", "p2": "Ciclismo"}
+  ],
+  "Tecnología": [
+    {"p1": "Samsung", "p2": "Apple"},
+    {"p1": "Instagram", "p2": "Facebook"}
+  ],
+  "Música": [
+    {"p1": "Rock", "p2": "Pop"},
+    {"p1": "Jazz", "p2": "Clásica"}
+  ],
+  "Animales": [
+    {"p1": "Perro", "p2": "Gato"},
+    {"p1": "Elefante", "p2": "Jirafa"}
+  ]
+}
