@@ -108,19 +108,36 @@ io.on("connection", (socket) => {
 
   socket.on("join_room", (data) => {
     const { roomCode, playerName } = data;
-    if (rooms[roomCode]) {
-      rooms[roomCode].players.push({
+    const room = rooms[roomCode];
+
+    if (room) {
+      // 1. Verificar si el nombre ya existe (ignorando mayúsculas/minúsculas)
+      const nameExists = room.players.some(
+        (p) => p.name.toLowerCase() === playerName.toLowerCase()
+      );
+
+      if (nameExists) {
+        // Enviamos un error específico al socket que intentó entrar
+        socket.emit("error_message", "El nombre ya está en uso en esta sala.");
+        return;
+      }
+
+      // 2. Si no existe, lo añadimos normalmente
+      room.players.push({
         id: socket.id,
         name: playerName,
         role: null,
         word: null,
         isAlive: true,
       });
+
       socket.join(roomCode);
       io.to(roomCode).emit("room_update", {
-        players: rooms[roomCode].players,
-        hostId: rooms[roomCode].host,
+        players: room.players,
+        hostId: room.host,
       });
+    } else {
+      socket.emit("error_message", "La sala no existe.");
     }
   });
 
